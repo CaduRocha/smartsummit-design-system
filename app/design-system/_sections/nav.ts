@@ -1,0 +1,31 @@
+export const sections = [
+  { id: "brand-identity", label: "Brand Identity", group: "Fundamentos" },
+  { id: "brand-elements", label: "Brand Elements", group: "Fundamentos" },
+  { id: "setas", label: "Setas", group: "Fundamentos" },
+  { id: "color-system", label: "Color System", group: "Fundamentos" },
+  { id: "typography", label: "Typography", group: "Fundamentos" },
+  { id: "buttons", label: "Buttons", group: "Componentes" },
+  { id: "cards", label: "Cards", group: "Componentes" },
+  { id: "speaker-cards", label: "Speaker Cards", group: "Componentes" },
+  { id: "territories", label: "Territories", group: "Componentes" },
+  { id: "forms", label: "Forms", group: "Componentes" },
+  { id: "navigation", label: "Navigation", group: "Componentes" },
+  { id: "heroes", label: "Heroes", group: "Componentes" },
+  { id: "speaker-stage", label: "Speaker Stage", group: "Componentes" },
+  { id: "scroll-marquee", label: "Scroll Marquee", group: "Componentes" },
+  { id: "light-surfaces", label: "Light Surfaces", group: "Superfícies" },
+  { id: "dark-surfaces", label: "Dark Surfaces", group: "Superfícies" },
+  { id: "gradients", label: "Gradients", group: "Superfícies" },
+  { id: "background-effects", label: "Background Effects", group: "Superfícies" },
+  { id: "motion-gallery", label: "Motion Gallery", group: "Experiência" },
+  { id: "experience-3d", label: "3D Experience", group: "Experiência" },
+  { id: "responsive-preview", label: "Responsive Preview", group: "Experiência" },
+] as const;
+
+export const siteNav = [
+  { label: "Sobre o evento", href: "#navigation" },
+  { label: "Palestrantes", href: "#navigation" },
+  { label: "Patrocinadores", href: "#navigation" },
+  { label: "Programação", href: "#navigation" },
+  { label: "Informações gerais", href: "#navigation" },
+];

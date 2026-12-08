@@ -1,0 +1,15 @@
+/* P2 · setas animadas (Seta v.2 oficial com eco). Sem hover, já se movem; no hover aceleram. */
+.ss-navarrow{position:relative;display:inline-flex;width:3.5rem;height:3.5rem;padding:0;background:none;border:0;cursor:pointer;transition:transform .3s cubic-bezier(.22,1,.36,1),filter .3s}
+.ss-navarrow:hover{transform:translateY(-3px);filter:brightness(1.15) drop-shadow(0 10px 18px color-mix(in oklab,var(--color-ss-green) 35%,transparent))}
+.ss-navarrow:active{transform:scale(.9)}
+.ss-navarrow__track{position:relative;display:block;width:100%;height:100%}
+.ss-navarrow--prev .ss-navarrow__track{transform:scaleX(-1)}
+.ss-navarrow__img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none}
+.ss-navarrow__main{animation:ssnavNudge 1.8s cubic-bezier(.65,0,.35,1) infinite}
+.ss-navarrow__echo{opacity:0;animation:ssnavEcho 1.8s cubic-bezier(.22,1,.36,1) infinite}
+.ss-navarrow__echo--2{animation-delay:.3s}
+.ss-navarrow:hover .ss-navarrow__main,.ss-navarrow:hover .ss-navarrow__echo{animation-duration:.9s}
+.ss-navarrow:hover .ss-navarrow__echo--2{animation-delay:.15s}
+@keyframes ssnavNudge{0%,100%{transform:translateX(0)}40%{transform:translateX(5px)}60%{transform:translateX(-1px)}}
+@keyframes ssnavEcho{0%{transform:translateX(0) scale(1);opacity:.55}100%{transform:translateX(26px) scale(.7);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ss-navarrow__main{animation:none}.ss-navarrow__echo{display:none}}
