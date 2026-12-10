@@ -10,7 +10,7 @@ export type ButtonVariant = "primary" | "solid" | "inverse" | "outline" | "ghost
 export type ButtonSize = "sm" | "md" | "lg";
 
 const base =
-  "ss-focus group/btn relative inline-flex select-none items-center justify-center gap-3 whitespace-nowrap rounded-ss-xs font-semibold " +
+  "ss-focus group/btn relative inline-flex select-none items-center justify-center gap-3 whitespace-nowrap rounded-ss-none font-semibold " +
   "transition-[background-color,color,border-color,transform] duration-[var(--duration-ss-base)] ease-[var(--ease-ss-out)] " +
   "active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45";
 

@@ -26,11 +26,11 @@ function Accent({ kind }: { kind: CardAccent }) {
     case "seta":
       return <Seta variant="trem" size="1.5rem" className="absolute right-6 top-6 z-[1]" />;
     case "alvo":
-      return <Alvo size="9rem" className="pointer-events-none absolute -right-10 -top-10 z-0 opacity-70" />;
+      return <Alvo respiro={false} size="9rem" className="pointer-events-none absolute -right-10 -top-10 z-0 opacity-70" />;
     case "pattern":
       return <PatternVivo rows={1} rowHeight={36} speed={26} className="absolute inset-x-0 bottom-0 z-0" />;
     case "conexao":
-      return <ConexaoViva className="pointer-events-none absolute inset-0 z-0 opacity-30 [&>img]:object-left-top" />;
+      return <ConexaoViva anchor="top-left" className="pointer-events-none absolute inset-0 z-0 opacity-30" />;
     default:
       return null;
   }

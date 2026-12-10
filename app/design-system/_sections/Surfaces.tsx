@@ -299,7 +299,7 @@ export function BackgroundEffects() {
         </div>
         <div className="grid gap-4 lg:grid-cols-3">
           <div className="relative isolate min-h-48 overflow-hidden">
-            <ConexaoViva className="h-full w-full [aspect-ratio:auto]" />
+            <ConexaoViva className="absolute inset-0 [aspect-ratio:auto]" />
             <p className="absolute bottom-0 left-0 bg-ss-navy px-4 py-2 text-ss-caption">Conexão · luz nas linhas</p>
           </div>
           <div className="relative isolate min-h-48 overflow-hidden">

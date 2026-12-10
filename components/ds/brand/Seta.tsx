@@ -17,13 +17,12 @@ export function SetaShape({ mono, className, style }: { mono?: boolean; classNam
   );
 }
 
-export type SetaVariant = "trem" | "salto" | "pulso" | "parada";
+export type SetaVariant = "trem" | "salto" | "parada";
 
 /**
- * Seta — o chevron da marca em movimento.
+ * Seta — o chevron da marca em movimento. Regra: a seta só se move para a frente.
  *  trem   → 3 setas acendem em onda, da esquerda para a direita (padrão)
  *  salto  → a seta sai pela direita e reentra pela esquerda
- *  pulso  → respira
  *  parada → estática (uso em texto corrido)
  * Tamanho = font-size do elemento (1em de altura). Cor oficial; `mono` usa currentColor (botões).
  */

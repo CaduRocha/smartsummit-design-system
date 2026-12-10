@@ -171,10 +171,10 @@ Biblioteca `components/ds/brand/` (CSS puro, só transform/opacidade, pausa fora
 
 | Componente | Movimento |
 |---|---|
-| `Seta` | `trem` (onda de 3), `salto` (sai e reentra), `pulso`; geometria medida no arquivo oficial |
+| `Seta` | `trem` (onda de 3), `salto` (sai e reentra) — só para a frente; geometria medida no arquivo oficial |
 | `Alvo` v1/v2 | 3 ondas de radar, anel que respira, ponto em órbita; v2 sobre degradê linear que desliza |
 | `PatternVivo` | esteira infinita com recortes sem perdas do Pattern oficial (`derived/pattern-row-*`); faixas em sentidos opostos ou juntas |
-| `ConexaoViva` | arquivo oficial + pulsos de luz só nas linhas (`derived/conexao-linhas.png`) |
+| `ConexaoViva` | geometria do arquivo oficial redesenhada em SVG (nítida em qualquer tamanho) + pulsos de luz só nas linhas |
 | `Mosaico` | blocos oficiais virando em onda (determinístico) |
 | `Selo`, `Elemento10` | texto em órbita; 3D oficial flutuando sobre radar |
 

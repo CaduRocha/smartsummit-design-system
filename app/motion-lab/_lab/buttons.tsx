@@ -180,7 +180,7 @@ function StatefulButton() {
         aria-live="polite"
         aria-busy={st === "loading"}
         layout
-        className={cn("ss-focus flex h-14 items-center justify-center overflow-hidden bg-ss-green font-semibold text-ss-navy", st === "idle" ? "px-8" : "w-14 rounded-full")}
+        className={cn("ss-focus flex h-14 items-center justify-center overflow-hidden bg-ss-green font-semibold text-ss-navy", st === "idle" ? "px-8" : "w-14")}
         transition={{ duration: 0.45, ease: m.ease.inOut }}
       >
         <AnimatePresence mode="wait" initial={false}>

@@ -50,7 +50,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <header className="ss-surface-light sticky top-0 z-40 border-b border-[var(--ss-line)]">
         <div className="flex h-16 items-center justify-between gap-4 px-ss-gutter">
           <div className="flex items-center gap-4">
-            <BrandLogo surface="light" width={140} priority />
+            <BrandLogo variant="vertical" surface="light" width={150} priority />
             <span aria-hidden className="hidden h-6 w-px bg-[var(--ss-line)] sm:block" />
             <span className="hidden text-ss-small sm:block">
               <b>Design System</b> · v2.0

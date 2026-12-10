@@ -139,7 +139,7 @@ function TerritoryCard({
       style={{ "--ss-live-delay": `${(parseInt(t.n, 10) || 1) * 0.7}s` } as React.CSSProperties}
     >
       {/* radar oficial sempre ligado atrás do número; Seta em trem no rodapé */}
-      <Alvo size="7rem" className="pointer-events-none absolute -right-6 top-10 opacity-40" speed={0.8} />
+      <Alvo respiro={false} size="7rem" className="pointer-events-none absolute -right-6 top-10 opacity-40" speed={0.8} />
       <Seta variant="trem" size="0.9rem" className="absolute bottom-4 right-5 hidden opacity-80 lg:inline-flex" />
       {/* brilho do território */}
       <span

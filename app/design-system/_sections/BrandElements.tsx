@@ -135,24 +135,21 @@ export function BrandElements() {
           <Panel
             span="lg:col-span-2"
             title="Seta"
-            note="Chevron oficial de duas tonalidades: trem (onda), salto (sai e reentra) e pulso."
+            note="Chevron oficial de duas tonalidades, sempre para a frente: trem (onda) e salto (sai e reentra), combinados."
             code={`<Seta variant="trem" size="4rem" />`}
             tone={setaBg}
             controls={<Toggle label="Fundo" value={setaBg} onChange={setSetaBg} options={[{ id: "dark", label: "Escuro" }, { id: "light", label: "Claro" }]} />}
           >
             <div className="flex flex-col items-center gap-8">
               <Seta variant="trem" size="4.5rem" />
-              <div className="flex items-center gap-12">
-                <Seta variant="salto" size="3rem" />
-                <Seta variant="pulso" size="3rem" />
-              </div>
+              <Seta variant="salto" size="3rem" />
             </div>
           </Panel>
 
           <Panel
             span="lg:col-span-2"
             title="Alvo"
-            note="Três ondas de radar, anel que respira e ponto em órbita. v.1 verde; v.2 branco sobre degradê linear."
+            note="Círculo com respiro: três ondas de radar e anel que respira. v.1 verde; v.2 branco sobre degradê linear."
             code={`<Alvo version="v1" size={176} />`}
             tone="dark"
           >
@@ -165,7 +162,7 @@ export function BrandElements() {
           <Panel
             span="lg:col-span-4"
             title="Conexão"
-            note="Arquivo oficial com pulsos de luz que percorrem só as linhas (máscara extraída do próprio arquivo)."
+            note="Geometria do arquivo oficial em vetor (nítida em qualquer tela), com pulsos de luz que percorrem só as linhas."
             code={`<ConexaoViva />`}
             stageClass="p-0"
           >
@@ -175,7 +172,7 @@ export function BrandElements() {
           <Panel
             span="lg:col-span-3"
             title="Mosaico de blocos"
-            note="Círculos, losangos, anel e seta do vocabulário oficial virando em onda. Determinístico: igual no servidor e no cliente."
+            note="Círculos, anel e seta do vocabulário oficial virando em onda. Determinístico: igual no servidor e no cliente."
             code={`<Mosaico cols={6} rows={4} />`}
             stageClass="p-0"
           >
@@ -185,7 +182,7 @@ export function BrandElements() {
           <Panel
             span="lg:col-span-3"
             title="Elemento 10 anos + Selo"
-            note="O 3D oficial flutuando sobre ondas de radar, com selo de texto em órbita (caixa normal, tipografia da marca)."
+            note="O 3D oficial sobre o Alvo estático; só o selo de texto gira (caixa normal, tipografia da marca)."
             code={`<Elemento10 />   <Selo text="…" size={220} />`}
             tone="purple"
             stageClass="p-8"

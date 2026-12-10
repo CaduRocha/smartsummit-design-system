@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/ds/cn";
 import { Live } from "./Live";
 
-/* Blocos do vocabulário oficial: círculo, losango, anel (Alvo), seta, cheios. 100×100. */
+/* Blocos do vocabulário oficial: círculo, anel (Alvo), seta, cheios. 100×100. Sem losango isolado. */
 const N = "var(--color-ss-navy)";
 const P = "var(--color-ss-purple)";
 const G = "var(--color-ss-green)";
@@ -10,7 +10,6 @@ const W = "var(--color-ss-white)";
 type Face = { bg: string; art: ReactNode };
 const faces: Face[] = [
   { bg: N, art: <circle cx="50" cy="50" r="34" fill={G} /> },
-  { bg: P, art: <polygon points="50,0 100,50 50,100 0,50" fill={N} /> },
   { bg: P, art: <circle cx="0" cy="50" r="34" fill={G} /> },
   {
     bg: N,
@@ -22,7 +21,6 @@ const faces: Face[] = [
     ),
   },
   { bg: P, art: <circle cx="50" cy="50" r="28" fill="none" stroke={G} strokeWidth="16" /> },
-  { bg: N, art: <polygon points="50,6 94,50 50,94 6,50" fill={P} /> },
   { bg: G, art: <circle cx="50" cy="50" r="30" fill={N} /> },
   { bg: W, art: <circle cx="50" cy="50" r="28" fill="none" stroke={P} strokeWidth="16" /> },
   { bg: P, art: null },

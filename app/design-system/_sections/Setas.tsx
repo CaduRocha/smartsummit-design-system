@@ -45,9 +45,6 @@ export function Setas() {
           <Tile title="Salto" code={`<Seta variant="salto" size="4rem" />`} tone="purple">
             <Seta variant="salto" size="4rem" />
           </Tile>
-          <Tile title="Pulso" code={`<Seta variant="pulso" size="4rem" />`} tone="light">
-            <Seta variant="pulso" size="4rem" />
-          </Tile>
           <Tile title="Tamanhos" code={`size="1.5rem" · "3rem" · "6rem"`}>
             <div className="flex items-end gap-8">
               <Seta variant="trem" count={2} size="1.5rem" />
@@ -99,9 +96,9 @@ export function Setas() {
               ))}
             </ul>
           </Tile>
-          <Tile title="Selo de título" code={`<Seta variant="pulso" size="1em" /> Edição 10 anos`}>
+          <Tile title="Selo de título" code={`<Seta variant="salto" size="1em" /> Edição 10 anos`}>
             <span className="inline-flex items-center gap-3 border border-ss-white/30 px-4 py-2 text-ss-body font-semibold text-ss-white">
-              <Seta variant="pulso" size="1em" />
+              <Seta variant="salto" size="1em" />
               Edição 10 anos
             </span>
           </Tile>

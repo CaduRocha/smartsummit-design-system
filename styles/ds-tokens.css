@@ -44,15 +44,15 @@
   --tracking-ss-text: -0.04em;
 
   /* Escala fluida. Entrelinha = tamanho + 10 (pt de Canva = px de tela, ver docs) */
-  --text-ss-display-xl: clamp(2.5rem, 1.3rem + 4.2vw, 6rem);
+  --text-ss-display-xl: clamp(2rem, 1.1rem + 3.2vw, 4.5rem);
   --text-ss-display-xl--line-height: calc(1em + 10px);
-  --text-ss-display: clamp(2.25rem, 1.4rem + 3.6vw, 5rem);
+  --text-ss-display: clamp(1.75rem, 1.1rem + 2.6vw, 3.75rem);
   --text-ss-display--line-height: calc(1em + 10px);
-  --text-ss-h1: clamp(1.875rem, 1.4rem + 2vw, 3.25rem);
+  --text-ss-h1: clamp(1.5rem, 1.15rem + 1.5vw, 2.5rem);
   --text-ss-h1--line-height: calc(1em + 10px);
-  --text-ss-h2: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
+  --text-ss-h2: clamp(1.25rem, 1.05rem + 0.75vw, 1.75rem);
   --text-ss-h2--line-height: calc(1em + 10px);
-  --text-ss-h3: 1.25rem;
+  --text-ss-h3: 1.0625rem;
   --text-ss-h3--line-height: calc(1em + 10px);
   --text-ss-lead: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem);
   --text-ss-lead--line-height: calc(1em + 10px);
@@ -174,6 +174,9 @@
     }
   }
   .ss-root {
+    /* --font-lexend-exa (next/font) só existe a partir de .ss-root; redefinir aqui faz a
+       Lexend Exa valer (no :root a var ficava inválida e caía na fonte padrão). */
+    --font-ss: var(--font-lexend-exa), "Lexend Exa", ui-sans-serif, system-ui, sans-serif;
     font-family: var(--font-ss);
     font-weight: var(--font-weight-ss-light);
     letter-spacing: var(--tracking-ss);
@@ -197,7 +200,7 @@
 /* ==========================================================================
    Botões "ao vivo": animação contínua, sem depender de hover.
    - brilho que atravessa o botão em ciclo (todas as variantes)
-   - seta que avança e volta (botões com arrow)
+   - seta que só avança, sai pela direita e reentra (botões com arrow)
    - contorno verde que pulsa (outline)
    Pausável por [data-ss-live="off"] num ancestral; desligado com movimento reduzido.
    ========================================================================== */
@@ -245,11 +248,6 @@
   @keyframes ss-btn-shine {
     0%, 55% { left: -45%; }
     85%, 100% { left: 120%; }
-  }
-  @keyframes ss-btn-nudge {
-    0%, 100% { transform: translateX(0); }
-    45% { transform: translateX(5px); }
-    65% { transform: translateX(-1px); }
   }
   @keyframes ss-btn-ring {
     0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-ss-green) 55%, transparent); }
@@ -356,6 +354,9 @@ html[data-ss-motion="reduced"] *, html[data-ss-motion="reduced"] *::before, html
   html[data-ss-motion="reduced"] [data-ss-anim] *,
   html[data-ss-motion="reduced"] [data-ss-anim]::before,
   html[data-ss-motion="reduced"] [data-ss-anim]::after { animation: none !important; }
+  /* .ss-still: congela os elementos vivos dentro dele (quadro final, sem loop) */
+  .ss-still [data-ss-anim], .ss-still [data-ss-anim] * { animation: none !important; }
+  .ss-still .ss-conexao .luz, html[data-ss-motion="reduced"] .ss-conexao .luz { display: none; }
   html[data-ss-motion="lite"] .ss-lite-hide { display: none !important; }
 
   /* ---- Seta ---- */
@@ -368,7 +369,6 @@ html[data-ss-motion="reduced"] *, html[data-ss-motion="reduced"] *::before, html
   [data-seta="trem"] .ss-seta { animation: ss-seta-march calc(1.9s / var(--ss-live-speed)) var(--ease-ss-in-out) infinite; animation-delay: calc(var(--i) * 0.2s); }
   [data-seta="salto"] { overflow: hidden; display: inline-block; }
   [data-seta="salto"] .ss-seta { animation: ss-seta-jump calc(2.2s / var(--ss-live-speed)) var(--ease-ss-out) infinite; }
-  [data-seta="pulso"] .ss-seta { animation: ss-seta-pulse calc(2s / var(--ss-live-speed)) var(--ease-ss-in-out) infinite; transform-origin: 50% 50%; }
   @keyframes ss-seta-march {
     0%   { opacity: 0.18; transform: translateX(-0.45em) scale(0.92); }
     38%  { opacity: 1;    transform: translateX(0) scale(1); }
@@ -381,10 +381,6 @@ html[data-ss-motion="reduced"] *, html[data-ss-motion="reduced"] *::before, html
     43%  { transform: translateX(-1.4em); opacity: 0; }
     100% { transform: translateX(0); opacity: 1; }
   }
-  @keyframes ss-seta-pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.16); }
-  }
 
   /* ---- Alvo ---- */
   .ss-alvo { position: relative; display: block; aspect-ratio: 1; }
@@ -393,8 +389,7 @@ html[data-ss-motion="reduced"] *, html[data-ss-motion="reduced"] *::before, html
   .ss-alvo .ripple:nth-of-type(2) { animation-delay: calc(1.2s / var(--ss-live-speed)); }
   .ss-alvo .ripple:nth-of-type(3) { animation-delay: calc(2.4s / var(--ss-live-speed)); }
   .ss-alvo .ring { fill: none; stroke: var(--alvo-color, var(--color-ss-green)); stroke-width: 34; animation: ss-alvo-breathe calc(4.2s / var(--ss-live-speed)) var(--ease-ss-in-out) infinite; }
-  .ss-alvo .orbit { transform-box: view-box; transform-origin: 77px 77px; animation: ss-alvo-orbit calc(7s / var(--ss-live-speed)) linear infinite; }
-  .ss-alvo .dot { fill: var(--alvo-dot, var(--color-ss-navy)); }
+  .ss-alvo-estatico .ring, .ss-alvo-estatico.ss-alvo-v2 { animation: none; }
   @keyframes ss-alvo-ripple {
     0%   { transform: scale(1);   opacity: 0.8; }
     100% { transform: scale(2.1); opacity: 0; }
@@ -403,7 +398,6 @@ html[data-ss-motion="reduced"] *, html[data-ss-motion="reduced"] *::before, html
     0%, 100% { stroke-width: 34; }
     50% { stroke-width: 24; }
   }
-  @keyframes ss-alvo-orbit { to { transform: rotate(360deg); } }
   .ss-alvo-v2 { background: linear-gradient(135deg, var(--color-ss-purple), color-mix(in oklab, var(--color-ss-green) 62%, var(--color-ss-purple))); background-size: 220% 220%; animation: ss-grad-drift calc(9s / var(--ss-live-speed)) var(--ease-ss-in-out) infinite alternate; overflow: hidden; }
   @keyframes ss-grad-drift { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
 
@@ -420,9 +414,10 @@ html[data-ss-motion="reduced"] *, html[data-ss-motion="reduced"] *::before, html
 
   /* ---- Conexão com luz percorrendo as linhas ---- */
   .ss-conexao { position: relative; overflow: hidden; aspect-ratio: 812 / 271; isolation: isolate; }
-  .ss-conexao > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .ss-conexao-luz { position: absolute; inset: 0; z-index: 1; pointer-events: none; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; background-repeat: no-repeat; background-size: 260% 100%; background-image: linear-gradient(90deg, transparent 0 38%, var(--color-ss-white) 48%, transparent 58% 100%); filter: drop-shadow(0 0 5px var(--color-ss-white)); animation: ss-luz calc(5.2s / var(--ss-live-speed)) linear infinite; animation-delay: var(--d, 0s); opacity: 0.95; }
-  @keyframes ss-luz { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+  .ss-conexao > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .ss-conexao .linha { fill: none; stroke: color-mix(in oklab, var(--color-ss-green), white 18%); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linecap: square; stroke-linejoin: miter; }
+  .ss-conexao .luz { fill: none; stroke: var(--color-ss-white); stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 90 910; filter: drop-shadow(0 0 4px var(--color-ss-white)); animation: ss-luz calc(var(--dur, 5.2s) / var(--ss-live-speed)) linear infinite; animation-delay: var(--d, 0s); }
+  @keyframes ss-luz { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
 
   /* ---- Selo giratório ---- */
   .ss-selo { position: relative; aspect-ratio: 1; }

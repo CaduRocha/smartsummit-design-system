@@ -12,7 +12,7 @@ const heroes = [
   { id: "h1", label: "Tipografia cinemática", note: "Linhas em máscara e dados 3D com os elementos da marca.", el: <H1Stage />, tone: "ss-surface-dark" },
   { id: "h2", label: "Montagem em blocos", note: "Blocos oficiais que se encaixam na grade do guia.", el: <H2Stage />, tone: "ss-surface-mist" },
   { id: "h6", label: "Linhas do caminho", note: "Linhas do elemento Conexão desenhadas pela rolagem.", el: <H6Stage />, tone: "" },
-  { id: "h7", label: "Cena cinematográfica", note: "Super hero: Pattern em esteira, Conexão, Alvo, Selo em órbita e Mosaico em camadas que se separam na rolagem, título em máscara e CTA vivo.", el: <CenaCinematica />, tone: "ss-surface-dark [&>[data-tag]]:!mt-0 [&>[data-tag]]:!border-0" },
+  { id: "h7", label: "Cena cinematográfica", note: "Super hero: Pattern, Conexão e Alvo estáticos em camadas; só o Selo gira. Título em máscara e CTA.", el: <CenaCinematica />, tone: "ss-surface-dark [&>[data-tag]]:!mt-0 [&>[data-tag]]:!border-0" },
   { id: "h4", label: "Palco 3D no scroll", note: "Seção fixa: o 3D gira e as mensagens trocam com a rolagem.", el: <PalcoScroll3D headerOffset="4.125rem" />, tone: "ss-surface-dark" },
 ];
 

@@ -47,7 +47,7 @@ export function Navigation({
     >
       <div className="flex h-18 items-center justify-between gap-6 px-5 @3xl:px-8">
         <a href="#" className="ss-focus shrink-0" aria-label="Smart Summit 2027 — início">
-          <BrandLogo surface={tone} width={176} />
+          <BrandLogo variant="vertical" surface={tone} width={176} />
         </a>
         <nav aria-label={label} className="hidden @3xl:block">
           <ul className="flex items-center gap-1">
@@ -58,13 +58,13 @@ export function Navigation({
                   <a
                     href={it.href}
                     aria-current={isActive ? "page" : undefined}
-                    className="ss-focus group/nl relative inline-flex h-11 items-center px-3 text-ss-small text-[var(--ss-fg)]"
+                    className="ss-focus group/nl relative inline-flex h-11 items-center whitespace-nowrap px-2.5 text-[0.8125rem] text-[var(--ss-fg)]"
                   >
                     {it.label}
                     <span
                       aria-hidden
                       className={cn(
-                        "absolute inset-x-3 bottom-1.5 h-0.5 origin-left bg-ss-green transition-transform duration-[var(--duration-ss-base)] ease-[var(--ease-ss-out)]",
+                        "absolute inset-x-2.5 bottom-1.5 h-0.5 origin-left bg-ss-green transition-transform duration-[var(--duration-ss-base)] ease-[var(--ease-ss-out)]",
                         isActive ? "scale-x-100" : "scale-x-0 group-hover/nl:scale-x-100",
                       )}
                     />
@@ -116,7 +116,7 @@ export function Navigation({
                     aria-current={it.label === active ? "page" : undefined}
                     onClick={() => setOpen(false)}
                     className={cn(
-                      "ss-focus flex h-12 items-center justify-between px-3 text-ss-body",
+                      "ss-focus flex h-12 items-center justify-between px-3 text-ss-small",
                       it.label === active && "font-semibold",
                     )}
                   >
