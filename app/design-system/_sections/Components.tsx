@@ -31,6 +31,11 @@ function Label({ children }: { children: React.ReactNode }) {
   return <p className="text-ss-caption text-[var(--ss-fg-muted)]">{children}</p>;
 }
 
+/** Nome do componente (código) para quem monta a página. */
+function Code({ children, className }: { children: string; className?: string }) {
+  return <code className={cn("text-ss-caption font-semibold text-[var(--ss-highlight,var(--color-ss-purple))]", className)}>{children}</code>;
+}
+
 /* ============================== 4. Buttons ============================== */
 export function Buttons() {
   const [phase, setPhase] = useState<"idle" | "loading" | "success">("idle");
@@ -66,7 +71,10 @@ export function Buttons() {
         <div className="grid gap-px bg-[var(--ss-line)] lg:grid-cols-2">
           {(["light", "dark"] as const).map((tone, t) => (
             <div key={tone} className={cn("flex flex-col gap-8 p-6 sm:p-10", tone === "dark" ? "ss-surface-dark" : "ss-surface-light")}>
-              <Label>{tone === "dark" ? "Sobre fundo escuro" : "Sobre fundo claro"}</Label>
+              <Label>
+                {tone === "dark" ? "Sobre fundo escuro" : "Sobre fundo claro"} · <Code>{"<Button />"}</Code>
+              </Label>
+              <Code className="-mb-5">{`variant="primary" arrow · variant="${tone === "dark" ? "inverse" : "solid"}"`}</Code>
               <div className="flex flex-wrap gap-3">
                 <Button variant="primary" arrow live liveDelay={t * 0.6}>
                   Garanta seu ingresso
@@ -75,6 +83,7 @@ export function Buttons() {
                   Ver programação
                 </Button>
               </div>
+              <Code className="-mb-5">{'variant="outline" · variant="ghost" arrow'}</Code>
               <div className="flex flex-wrap gap-3">
                 <Button variant="outline" live liveDelay={0.4 + t * 0.6}>
                   Seja palestrante
@@ -83,6 +92,7 @@ export function Buttons() {
                   Saiba mais
                 </Button>
               </div>
+              <Code className="-mb-5">{'size="sm" · size="md" · size="lg"'}</Code>
               <div className="flex flex-wrap items-center gap-3">
                 <Button variant="primary" size="sm" live liveDelay={0.2 + t * 0.6}>
                   Pequeno
@@ -94,6 +104,7 @@ export function Buttons() {
                   Grande
                 </Button>
               </div>
+              <Code className="-mb-5">{"loading / success · magnetic · disabled"}</Code>
               <div className="flex flex-wrap items-center gap-3">
                 <Button variant="primary" loading={loading} success={phase === "success"} onClick={run} live liveDelay={1.1 + t * 0.6}>
                   {loading ? "Processando" : phase === "success" ? "Ingresso reservado" : "Testar carregamento"}
@@ -147,6 +158,9 @@ export function Cards() {
           title="Cards em **blocos**, como no guia."
           description="Cantos retos e superfícies chapadas. Cada card carrega um elemento oficial animado (Seta, Alvo, Pattern, Conexão) e uma linha de corrente na base; ao interagir, sobem e recebem spotlight."
         />
+        <Label>
+          <Code>{'<Card tone interactive live accent="seta | alvo | pattern" />'}</Code> · ícones com <Code>{"<Icon name />"}</Code>
+        </Label>
         <ScrollReveal className="grid gap-4 md:grid-cols-3">
           {featureCards.map((c, i) => (
             <ScrollRevealItem key={c.title}>
@@ -162,6 +176,7 @@ export function Cards() {
           ))}
           <ScrollRevealItem className="md:col-span-3">
             <Card tone="dark" live accent="conexao" className="min-h-48 justify-end">
+              <Code className="relative z-[1] mb-auto">{'<Card tone="dark" live accent="conexao" />'}</Code>
               <h3 className="relative z-[1] text-ss-h2">Conexões que <b className="font-semibold text-ss-green">acendem</b></h3>
               <p className="relative z-[1] max-w-xl text-ss-body text-[var(--ss-fg-muted)]">
                 O arquivo oficial Conexão como fundo de card: pulsos de luz percorrem as linhas sem nenhuma interação.
@@ -171,7 +186,10 @@ export function Cards() {
         </ScrollReveal>
 
         <div>
-          <h3 className="mb-4 text-ss-h2">MetricCard</h3>
+          <h3 className="text-ss-h2">MetricCard</h3>
+          <p className="mb-4">
+            <Code>{"<MetricCard value suffix label caption tone pending />"}</Code>
+          </p>
           <div className="grid gap-px bg-[var(--ss-line)] sm:grid-cols-2 lg:grid-cols-4">
             <MetricCard value={10} suffix="anos" label="História do evento" caption="Edição comemorativa" />
             <MetricCard value={2} suffix="dias" label="Duração" caption="4 e 5 de março de 2027" tone="purple" />
@@ -224,6 +242,10 @@ export function Forms() {
               <h3 className="text-ss-h2">Seja palestrante</h3>
               <Badge tone="outline">Demonstração, nada é enviado</Badge>
             </div>
+            <Label>
+              <Code>{"<Input label required maxLength counter hint error />"}</Code> · <Code>{"<Input multiline />"}</Code> ·{" "}
+              <Code>{'<Button type="submit" />'}</Code> · <Code>{"<Badge />"}</Code>
+            </Label>
             <Input name="nome" label="Nome completo" required maxLength={120} autoComplete="name" error={errors.nome} />
             <Input
               name="exibicao"
@@ -263,7 +285,9 @@ export function Forms() {
           </form>
           <div className="ss-surface-dark flex flex-col gap-6 overflow-hidden p-6 sm:p-10">
             <PatternVivo rows={1} rowHeight={44} speed={24} className="-mx-6 -mt-6 sm:-mx-10 sm:-mt-10" />
-            <Label>Estados</Label>
+            <Label>
+              Estados · <Code>{"<Input hint | error | success | disabled />"}</Code> · topo: <Code>{"<PatternVivo />"}</Code>
+            </Label>
             <Input label="Padrão" placeholder="Digite aqui" />
             <Input label="Com dica" defaultValue="ExpoRio" hint="Texto de apoio abaixo do campo." />
             <Input label="Com erro" defaultValue="email@" error="Formato de e-mail inválido." />
@@ -288,13 +312,25 @@ export function NavigationSection() {
           title="Navegação, abas, **acordeão** e modal."
           description="Os cabeçalhos abaixo usam container queries: estreite a janela e o menu vira gaveta. Itens do menu seguem as páginas do PRD."
         />
-        <div className="flex flex-col gap-4">
-          <Navigation items={siteNav} label="Exemplo claro" active="Programação" tone="light" cta={{ label: "Inscreva-se", href: "#navigation" }} />
-          <Navigation items={siteNav} label="Exemplo escuro" active="Palestrantes" tone="dark" cta={{ label: "Inscreva-se", href: "#navigation" }} />
+        <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-2">
+            <p className="text-ss-small text-[var(--ss-fg-muted)]">
+              <b className="text-ss-navy">Header claro</b> · <Code>{'<Navigation tone="light" />'}</Code>
+            </p>
+            <Navigation items={siteNav} label="Exemplo claro" active="Programação" tone="light" cta={{ label: "Inscreva-se", href: "#navigation" }} />
+          </div>
+          <div className="flex flex-col gap-2">
+            <p className="text-ss-small text-[var(--ss-fg-muted)]">
+              <b className="text-ss-navy">Header escuro</b> · <Code>{'<Navigation tone="dark" />'}</Code>
+            </p>
+            <Navigation items={siteNav} label="Exemplo escuro" active="Palestrantes" tone="dark" cta={{ label: "Inscreva-se", href: "#navigation" }} />
+          </div>
         </div>
         <div className="grid gap-px bg-[var(--ss-line)] lg:grid-cols-2">
           <div className="bg-ss-white p-6 sm:p-10">
-            <Label>Tabs · setas do teclado alternam as abas</Label>
+            <Label>
+              <Code>{"<Tabs />"}</Code> · setas do teclado alternam as abas
+            </Label>
             <Tabs
               label="Dias do evento"
               className="mt-4"
@@ -322,7 +358,9 @@ export function NavigationSection() {
             />
           </div>
           <div className="bg-ss-white p-6 sm:p-10">
-            <Label>Accordion</Label>
+            <Label>
+              <Code>{"<Accordion />"}</Code>
+            </Label>
             <div className="mt-4">
               <Accordion
                 defaultOpen={["a"]}
@@ -338,6 +376,7 @@ export function NavigationSection() {
         <div className="flex flex-col items-start gap-4 bg-ss-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
           <div>
             <h3 className="text-ss-h2">Modal</h3>
+            <p className="text-ss-caption"><Code>{"<Modal />"}</Code></p>
             <p className="text-ss-body text-[var(--ss-fg-muted)]">Foco preso no diálogo, Esc fecha, foco volta ao botão.</p>
           </div>
           <Button variant="solid" onClick={() => setModal(true)}>

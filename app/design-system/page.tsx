@@ -19,15 +19,15 @@ export default function DesignSystemPage() {
       <Setas />
       <ColorSystem />
       <Typography />
-      <Buttons />
+      <NavigationSection />
+      <HeroesSection />
       <Cards />
       <SpeakerStageSection />
       <SpeakerCardsSection />
       <TerritoriesSection />
-      <Forms />
-      <NavigationSection />
-      <HeroesSection />
       <ScrollMarqueeSection />
+      <Forms />
+      <Buttons />
       <LightSurfaces />
       <DarkSurfaces />
       <Gradients />

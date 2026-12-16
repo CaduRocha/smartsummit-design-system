@@ -1,7 +1,7 @@
 /* Motion Lab: estilos das versões refinadas diretamente na prévia "Seleção" (H1 dados 3D, H5 rolagem/CTA,
    H6 linhas, P2 setas, T6 cards). Portados para o código-fonte em 04/12/2026. */
 .h5-stage{will-change:opacity,transform,filter;transform-origin:50% 40%}
-.h5-shade{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.55) 55%,#000 100%)}
+.h5-shade{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:linear-gradient(to bottom,transparent 0%,color-mix(in oklab,var(--color-ss-navy,#000049) 55%,transparent) 55%,var(--color-ss-navy,#000049) 100%)}
 .h5-track{display:block;margin-top:1.25rem;width:min(60vw,18rem);height:3px;background:rgba(255,255,255,.18);overflow:hidden}
 .h5-track>span{display:block;height:100%;background:var(--color-ss-green,#41c3ad);transform-origin:0 50%;transition:transform .2s cubic-bezier(.22,1,.36,1)}
 .h5-scroll{position:absolute;left:0;right:0;bottom:1.5rem;z-index:10;display:flex;justify-content:center;pointer-events:none}.h5-scroll>*{pointer-events:auto}
