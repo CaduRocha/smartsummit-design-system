@@ -5,8 +5,7 @@ import {
   FaixaRolagem,
   PalcoPalestrante,
   SectionHeading,
-  SpeakerCard,
-  SpeakerCardDefs,
+  SpeakerCarousel,
   speakerSamples,
   Surface,
   Territorios,
@@ -28,7 +27,7 @@ function Api({ name, props }: { name: string; props: [string, string][] }) {
   );
 }
 
-/* P2 · Palco com o nome atrás do palestrante (Seleção final do Motion Lab) */
+/* P2 · Palco do palestrante: foto no centro, nome ao lado */
 export function SpeakerStageSection() {
   return (
     <Surface id="speaker-stage" tone="light" className="!pb-0">
@@ -37,12 +36,12 @@ export function SpeakerStageSection() {
           id="speaker-stage-h"
           eyebrow="Componentes"
           title="Palco do **palestrante.**"
-          description="Quatro camadas em profundidade seguindo o ponteiro: pattern, nome gigante, palestrante recortado à frente do nome e blocos da marca. As setas ou as teclas ← → trocam o palestrante. Fotos de referência; nomes e cargos são placeholders."
+          description="Foto do palestrante (com o fundo original) no centro e o nome ao lado, em camadas que seguem o ponteiro sobre o pattern e os blocos da marca. As setas ou as teclas ← → trocam o palestrante. Nomes e cargos são placeholders."
         />
         <Api
           name="PalcoPalestrante"
           props={[
-            ["palestrantes", "Palestrante[]: id, src (recorte sem fundo), w, h, first, last, role, category"],
+            ["palestrantes", "Palestrante[]: id, src (foto com fundo, exibida quadrada), w, h, first, last, role, category"],
             ["Reduced motion", "Sem parallax; setas sem animação. No toque, sem parallax."],
           ]}
         />
@@ -80,7 +79,7 @@ export function ScrollMarqueeSection() {
   );
 }
 
-/* Speaker Card de vidro (T6) */
+/* Speaker Card + carrossel */
 export function SpeakerCardsSection() {
   return (
     <Surface id="speaker-cards" tone="light" className="!pb-0">
@@ -89,27 +88,19 @@ export function SpeakerCardsSection() {
           id="speaker-cards-h"
           eyebrow="Componentes"
           title="Speaker **Card.**"
-          description="Recorte saindo do card, P&B que ganha cor no hover ou foco, nome vazado ao fundo e plaquinha de vidro com botão de compartilhar. Fotos de referência; cargos ilustrativos."
+          description="Foto quadrada com o fundo original e, logo abaixo, plaquinha navy com o nome em verde e o cargo em branco. Sem efeito de hover; carrossel com as Setas oficiais na altura do meio do palestrante. Nomes e cargos ilustrativos."
         />
         <Api
-          name="SpeakerCard"
+          name="SpeakerCarousel"
           props={[
-            ["s", "SpeakerSample: id, first, last, role, src (recorte sem fundo), w, h"],
-            ["i", "índice na grade (cascata de entrada)"],
-            ["SpeakerCardDefs", "renderizar uma vez por página (filtro SVG de limpeza do recorte)"],
-            ["Grade", "classe t6-grid: 2 colunas no mobile, 3 no tablet, 5 no desktop"],
+            ["speakers", "SpeakerSample[]: id, first, last, role (\\n quebra linha), src, w, h"],
+            ["Setas", "<Seta variant=\"trem\" size=\"2.5rem\" /> nas laterais, no meio da foto; a de voltar é a mesma girada"],
+            ["SpeakerCard", "o card sozinho (props s / i); grade estática com a classe t6-grid"],
           ]}
         />
       </Container>
-      <div className="ss-surface-dark relative mt-10 overflow-hidden bg-ss-navy px-ss-gutter pb-12 pt-16">
-        <div aria-hidden className="absolute -left-24 top-0 size-80 rounded-full bg-ss-purple/60 blur-[110px]" />
-        <div aria-hidden className="absolute bottom-0 right-0 size-80 rounded-full bg-ss-green/25 blur-[120px]" />
-        <SpeakerCardDefs />
-        <div className="t6-grid relative mx-auto max-w-[84rem]">
-          {speakerSamples.map((sp, i) => (
-            <SpeakerCard key={sp.id} s={sp} i={i} />
-          ))}
-        </div>
+      <div className="relative mt-6 overflow-hidden px-ss-gutter pb-16">
+        <SpeakerCarousel speakers={speakerSamples} className="mx-auto max-w-[70rem]" />
       </div>
     </Surface>
   );

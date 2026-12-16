@@ -2,7 +2,14 @@ export { BrandLogo } from "./BrandLogo";
 export { Button, ButtonLink, buttonClasses } from "./Button";
 export { Badge } from "./Badge";
 export { Card, MetricCard, SpeakerCardBlock } from "./Card";
-export { SpeakerCard, SpeakerCardDefs, speakerSamples, glass, type SpeakerSample } from "./SpeakerCard";
+export {
+  SpeakerCard,
+  SpeakerCarousel,
+  SpeakerCardDefs,
+  speakerSamples,
+  glass,
+  type SpeakerSample,
+} from "./SpeakerCard";
 export { Icon } from "./Icon";
 export { Container, Surface, SectionHeading } from "./layout";
 export { Navigation } from "./Navigation";

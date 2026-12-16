@@ -61,6 +61,13 @@ export const media = {
   refFelipe: "/media/ref/felipe-seligman.webp",
   refMarcelo: "/media/ref/marcelo-serrado.webp",
   refRecorte2: "/media/ref/ref-2-recorte.webp",
+  palestrante1: "/media/speakers/palestrante-1.jpg",
+  palestrante2: "/media/speakers/palestrante-2.jpg",
+  palestrante3: "/media/speakers/palestrante-3.jpg",
+  palestrante4: "/media/speakers/palestrante-4.jpg",
+  palestrante5: "/media/speakers/palestrante-5.jpg",
+  palestrante6: "/media/speakers/palestrante-6.jpg",
+  palestrante7: "/media/speakers/palestrante-7.jpg",
   aftermovie: "/media/aftermovie-2025.mp4",
   aftermoviePoster: "/media/aftermovie-poster.webp",
 } as const;

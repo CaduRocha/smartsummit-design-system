@@ -79,7 +79,7 @@ Equivalentes de impressão (`ss-print-*`) ficam documentados, mas não devem ser
 | `Badge` | green, purple, navy, white, outline · caixa normal |
 | `Card` | light/mist/dark/purple · `interactive` = elevação + spotlight + linha verde |
 | `MetricCard` | Contagem até o valor real; `pending` mostra “A confirmar” (nunca inventa) |
-| `SpeakerCard` | Sem foto usa Pattern oficial; nome SemiBold + sobrenome Light |
+| `SpeakerCard`, `SpeakerCarousel` | Foto quadrada com fundo original + plaquinha navy (nome em verde, cargo em branco); carrossel com `Seta` trem 2.5rem nas laterais, no meio da foto |
 | `Navigation` | Logo por fundo, indicador verde, CTA, gaveta mobile (Esc), container queries |
 | `SectionHeading` | Sobretítulo + Text Reveal com `**destaques**` |
 | `Container`, `Surface` | Largura/gutter e contexto de superfície |

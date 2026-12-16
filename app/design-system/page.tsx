@@ -21,12 +21,12 @@ export default function DesignSystemPage() {
       <Typography />
       <Buttons />
       <Cards />
+      <SpeakerStageSection />
       <SpeakerCardsSection />
       <TerritoriesSection />
       <Forms />
       <NavigationSection />
       <HeroesSection />
-      <SpeakerStageSection />
       <ScrollMarqueeSection />
       <LightSurfaces />
       <DarkSurfaces />

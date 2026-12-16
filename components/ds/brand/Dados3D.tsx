@@ -7,6 +7,7 @@ import { Live } from "./Live";
  * Mesma composição do Hero "Tipografia cinemática", agora em loop contínuo, só CSS 3D.
  *  giro  → o grupo flutua e cada cubo gira no próprio eixo, sem parar
  *  queda → os cubos caem, quicam, se espalham pelo palco e recomeçam
+ * `single` → um cubo só, centralizado, girando (selo/acento de bloco). Use com variant "giro".
  * Faces reaproveitam .dz-f/.f-* (lab-extras.css). Movimento reduzido: cubos parados na composição.
  */
 type Face = "setan" | "seta" | "pb1" | "pb2" | "alvo" | "alvo2" | "ten";
@@ -29,18 +30,24 @@ const DADOS: Dado[] = [
   { faces: ["alvo2", "pb1", "setan", "pb2", "ten", "alvo"], s: 12, x: 86, y: 30, rx: -18, ry: 40, rz: -6, dur: 7.5, dir: -1, axis: "y", d: 1.14, sx: 8, sy: -10, fx: 30, extra: true },
 ];
 
+/** Um cubo só, centralizado no palco (faces Seta, Alvo e Pattern). */
+const UM: Dado = { faces: ["seta", "alvo", "pb1", "alvo2", "pb2", "setan"], s: 50, x: 25, y: 22, rx: -18, ry: 32, rz: -4, dur: 9, dir: 1, axis: "y", d: 0, sx: 0, sy: 0, fx: 0 };
+
 export function Dados3D({
   variant = "giro",
+  single,
   speed,
   className,
 }: {
   variant?: "giro" | "queda";
+  /** um cubo só, girando */
+  single?: boolean;
   speed?: number;
   className?: string;
 }) {
-  const list = variant === "giro" ? DADOS.filter((d) => !d.extra) : DADOS;
+  const list = single ? [UM] : variant === "giro" ? DADOS.filter((d) => !d.extra) : DADOS;
   return (
-    <Live speed={speed} aria-hidden data-dados={variant} className={cn("ss-dados", className)}>
+    <Live speed={speed} aria-hidden data-dados={variant} data-single={single ? "" : undefined} className={cn("ss-dados", className)}>
       <div className="ss-dados-stage">
         {list.map((d, i) => (
           <div

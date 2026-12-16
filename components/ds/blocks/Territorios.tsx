@@ -100,7 +100,7 @@ export const territorios: Terr[] = [
 ];
 
 const pool = speakerSamples;
-const speakersOf = (i: number) => [0, 1, 2, 3, 4].map((k) => pool[(i + k) % pool.length]);
+const speakersOf = (i: number) => [0, 1, 2, 3].map((k) => pool[(i + k) % pool.length]);
 
 
 /* =============================== Cards de território =============================== */
