@@ -178,4 +178,4 @@ Biblioteca `components/ds/brand/` (CSS puro, só transform/opacidade, pausa fora
 | `Mosaico` | blocos oficiais virando em onda (determinístico) |
 | `Selo`, `Elemento10` | texto em órbita; 3D oficial flutuando sobre radar |
 
-Componentes refeitos: Button (Seta oficial, ondas ao toque, magnético, carregando→sucesso), Card (`live`, `accent` seta/alvo/pattern/conexão), SpeakerCard sem foto (pattern em esteira), Input (linha de foco, tremor no erro, check desenhado), Territories (radar e seta), Hero e CenaCinematica (camadas com parallax por rolagem). Nova seção 02 “Brand Elements” com controles de velocidade, pausa, versão e direção.
+Componentes refeitos: Button (Seta oficial, ondas ao toque, magnético, carregando→sucesso), Card (`live`, `accent` seta/alvo/pattern/conexão), SpeakerCard sem foto (pattern em esteira), Input (linha de foco, tremor no erro, check desenhado), Territories (radar e seta), Hero (camadas com parallax por rolagem). Nova seção 02 “Brand Elements” com controles de velocidade, pausa, versão e direção.

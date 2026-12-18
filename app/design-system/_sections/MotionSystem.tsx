@@ -517,8 +517,6 @@ const matrix = [
   ["spotlight-follow", "segue o cursor", "fixo no centro (toque)", "desligado"],
 ] as const;
 
-import { CenaCinematica } from "./CenaCinematica";
-
 export function MotionGallery() {
   return (
     <Surface id="motion-gallery" tone="dark">
@@ -529,8 +527,6 @@ export function MotionGallery() {
           title="Motion **System.**"
           description="Uma arquitetura, um conjunto de tokens e dez presets reutilizáveis. GSAP cuida de timeline e rolagem; Motion for React, de interação; CSS, de microinterações. Nenhum elemento é animado por duas bibliotecas ao mesmo tempo."
         />
-
-        <CenaCinematica />
 
         <div className="grid gap-px bg-[var(--ss-line)] sm:grid-cols-2 lg:grid-cols-3">
           {arch.map(([n, f, d]) => (

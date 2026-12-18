@@ -9,6 +9,7 @@ export const sections = [
   { id: "cards", label: "Cards", group: "Componentes" },
   { id: "speaker-stage", label: "Speaker Stage", group: "Componentes" },
   { id: "speaker-cards", label: "Speaker Cards", group: "Componentes" },
+  { id: "speaker-shared", label: "Speaker Shared", group: "Componentes" },
   { id: "territories", label: "Territories", group: "Componentes" },
   { id: "scroll-marquee", label: "Scroll Marquee", group: "Componentes" },
   { id: "forms", label: "Forms", group: "Componentes" },

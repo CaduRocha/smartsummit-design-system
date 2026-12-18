@@ -1,22 +1,21 @@
 "use client";
 
 /**
- * P2 · Palco do palestrante — Smart Summit 2027
- * Foto do palestrante (com o fundo original) no centro e o nome ao lado.
- * Camadas em profundidade reagindo ao ponteiro:
- *   1. pattern oficial ao fundo  2. nome (verde + vazado) ao lado da foto
- *   3. foto do palestrante no centro  4. blocos da marca à frente.
- * Setas (ou ← →) trocam o palestrante.
+ * P2 · Top Speaker (palco do palestrante) — Smart Summit 2027
+ * Degradê da marca (roxo → navy → verde-água), foto do palestrante no centro e o nome ao lado.
+ * Cubos da marca (face navy com a Seta, laterais verdes) flutuam em segundo plano, atrás da foto:
+ * o maior desfocado à esquerda, os pequenos nítidos. Cada grupo reage ao ponteiro com intensidade diferente.
+ * Chevrons verdes nas laterais (ou ← →) trocam o palestrante.
  *
  * Depende de: motion ^12, next/image, Tailwind 4 + styles/ds-tokens.css + ./palco-palestrante.css
- * Assets: /brand/elements/pattern-livre-v2.webp, seta-v2-roxo.webp, alvo-v2.webp e as fotos dos palestrantes.
  */
 import Image from "next/image";
 import { asset, media } from "@/lib/ds/assets";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { useIsReduced } from "@/components/ds/motion/MotionProvider";
-import { Dados3D } from "../brand/Dados3D";
+import { cn } from "@/lib/ds/cn";
+import { SetaShape } from "../brand/Seta";
 import "./palco-palestrante.css";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -29,19 +28,21 @@ export type Palestrante = {
   h: number;
   first: string;
   last: string;
+  /** Cargo; "\n" quebra a linha (ex.: "Fundador e CEO\nda Empresa"). */
   role: string;
   category: string;
 };
 
+const role = "Cargo\nna Empresa";
 /** Placeholders: troque pelos dados reais do backoffice. Não invente nomes. */
 export const palestrantesExemplo: Palestrante[] = [
-  { id: "p1", src: media.palestrante1, w: 630, h: 604, first: "Nome", last: "Sobrenome", role: "Cargo · Empresa", category: "Top Speaker" },
-  { id: "p2", src: media.palestrante2, w: 630, h: 604, first: "Nome", last: "Sobrenome", role: "Cargo · Empresa", category: "Palestrante" },
-  { id: "p3", src: media.palestrante3, w: 840, h: 604, first: "Nome", last: "Sobrenome", role: "Cargo · Empresa", category: "Palestrante" },
-  { id: "p4", src: media.palestrante4, w: 840, h: 604, first: "Nome", last: "Sobrenome", role: "Cargo · Empresa", category: "Palestrante" },
-  { id: "p5", src: media.palestrante5, w: 630, h: 604, first: "Nome", last: "Sobrenome", role: "Cargo · Empresa", category: "Palestrante" },
-  { id: "p6", src: media.palestrante6, w: 630, h: 604, first: "Nome", last: "Sobrenome", role: "Cargo · Empresa", category: "Palestrante" },
-  { id: "p7", src: media.palestrante7, w: 630, h: 604, first: "Nome", last: "Sobrenome", role: "Cargo · Empresa", category: "Palestrante" },
+  { id: "p1", src: media.palestrante1, w: 630, h: 604, first: "Nome", last: "Sobrenome", role, category: "Top Speaker" },
+  { id: "p2", src: media.palestrante2, w: 630, h: 604, first: "Nome", last: "Sobrenome", role, category: "Top Speaker" },
+  { id: "p3", src: media.palestrante3, w: 840, h: 604, first: "Nome", last: "Sobrenome", role, category: "Top Speaker" },
+  { id: "p4", src: media.palestrante4, w: 840, h: 604, first: "Nome", last: "Sobrenome", role, category: "Top Speaker" },
+  { id: "p5", src: media.palestrante5, w: 630, h: 604, first: "Nome", last: "Sobrenome", role, category: "Top Speaker" },
+  { id: "p6", src: media.palestrante6, w: 630, h: 604, first: "Nome", last: "Sobrenome", role, category: "Top Speaker" },
+  { id: "p7", src: media.palestrante7, w: 630, h: 604, first: "Nome", last: "Sobrenome", role, category: "Top Speaker" },
 ];
 
 function useClientReducedMotion() {
@@ -51,14 +52,55 @@ function useClientReducedMotion() {
   return mounted && !!raw;
 }
 
-function NavArrow({ dir, onClick, label, src }: { dir: "prev" | "next"; onClick: () => void; label: string; src: string }) {
+/** Cubo da marca: frente navy com a Seta verde, laterais verdes, base clara. Estático; só flutua (transform). */
+function Cubo({
+  size,
+  blur = 0,
+  ry = 28,
+  rx = 12,
+  float = 0,
+  className,
+}: {
+  size: string;
+  blur?: number;
+  ry?: number;
+  rx?: number;
+  float?: number;
+  className?: string;
+}) {
   return (
-    <button type="button" className={`ss-focus ss-navarrow ss-navarrow--${dir}`} onClick={onClick} aria-label={label}>
-      <span className="ss-navarrow__track" aria-hidden>
-        <img src={src} alt="" draggable={false} className="ss-navarrow__img ss-navarrow__echo" />
-        <img src={src} alt="" draggable={false} className="ss-navarrow__img ss-navarrow__echo ss-navarrow__echo--2" />
-        <img src={src} alt="" draggable={false} className="ss-navarrow__img ss-navarrow__main" />
-      </span>
+    <div aria-hidden className={cn("ss-cubo", className)} style={{ "--c": size, "--f": `${float}s` } as CSSProperties}>
+      <div className="ss-cubo-blur" style={blur ? { filter: `blur(${blur}px)` } : undefined}>
+        <div className="ss-cubo-box" style={{ transform: `rotateX(${rx}deg) rotateY(${ry}deg)` }}>
+          <span className="ss-cubo-f ss-cubo-front">
+            <SetaShape style={{ width: "38%", height: "auto" }} />
+          </span>
+          <span className="ss-cubo-f ss-cubo-back" />
+          <span className="ss-cubo-f ss-cubo-left" />
+          <span className="ss-cubo-f ss-cubo-right" />
+          <span className="ss-cubo-f ss-cubo-top" />
+          <span className="ss-cubo-f ss-cubo-bottom" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Chevron fino verde das laterais. */
+function Chevron({ dir, onClick, label }: { dir: "prev" | "next"; onClick: () => void; label: string }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      className={cn(
+        "ss-focus absolute top-1/2 z-20 grid size-12 -translate-y-1/2 place-items-center text-ss-green transition-transform duration-300 hover:scale-110",
+        dir === "prev" ? "left-3 sm:left-[9%]" : "right-3 sm:right-[9%]",
+      )}
+    >
+      <svg viewBox="0 0 24 40" className="h-10 w-6" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d={dir === "prev" ? "M20 4 4 20l16 16" : "M4 4l16 16L4 36"} />
+      </svg>
     </button>
   );
 }
@@ -75,19 +117,17 @@ export function PalcoPalestrante({
   const sx = useSpring(px, { stiffness: 60, damping: 18 });
   const sy = useSpring(py, { stiffness: 60, damping: 18 });
   // Cada camada anda numa direção e intensidade diferente = profundidade.
-  const far = { x: useTransform(sx, (v) => v * -12), y: useTransform(sy, (v) => v * -8) };
-  const mid = { x: useTransform(sx, (v) => v * -24), y: useTransform(sy, (v) => v * -10) };
-  const near = { x: useTransform(sx, (v) => v * 14), y: useTransform(sy, (v) => v * 6) };
-  const top = { x: useTransform(sx, (v) => v * 36), y: useTransform(sy, (v) => v * 22) };
+  const far = { x: useTransform(sx, (v) => v * -14), y: useTransform(sy, (v) => v * -10) };
+  const near = { x: useTransform(sx, (v) => v * 10), y: useTransform(sy, (v) => v * 6) };
+  const front = { x: useTransform(sx, (v) => v * 34), y: useTransform(sy, (v) => v * 20) };
   const r = palestrantes[i];
   const go = (d: number) => setI((v) => (v + d + palestrantes.length) % palestrantes.length);
-  const seta = asset("/brand/elements/seta-v2-roxo.webp");
 
   return (
     <section
       aria-roledescription="carrossel"
-      aria-label="Palestrantes em destaque"
-      className="ss-surface-dark relative min-h-[680px] overflow-hidden bg-ss-navy"
+      aria-label="Top speakers"
+      className="ss-surface-dark ss-palco-bg relative isolate overflow-hidden"
       onPointerMove={(e) => {
         if (reduce || e.pointerType === "touch") return;
         const b = e.currentTarget.getBoundingClientRect();
@@ -99,33 +139,37 @@ export function PalcoPalestrante({
         if (e.key === "ArrowLeft") go(-1);
       }}
     >
-      {/* 1. camada distante: pattern */}
-      <motion.div aria-hidden style={far} className="absolute -inset-10 flex items-end opacity-[0.12]">
-        <Image src={asset("/brand/elements/pattern-livre-v2.webp")} alt="" width={812} height={271} className="w-full" />
+      {/* cubos distantes: pequenos e nítidos */}
+      <motion.div aria-hidden style={far} className="pointer-events-none absolute inset-0">
+        <Cubo size="clamp(1.5rem,2.4vw,2.5rem)" ry={-30} rx={10} float={0} className="left-[34%] top-[35%] max-lg:hidden" />
+        <Cubo size="clamp(3.5rem,6vw,6rem)" ry={62} rx={12} float={1.4} className="right-[19%] top-[14%]" />
+        <Cubo size="clamp(2rem,3.4vw,3.5rem)" ry={38} rx={28} blur={2} float={2.6} className="right-[25%] top-[68%] max-lg:hidden" />
       </motion.div>
-      <div aria-hidden className="absolute bottom-0 left-1/2 h-[70%] w-[60%] -translate-x-1/2 rounded-[50%] bg-ss-purple/45 blur-3xl" />
+
+      {/* cubo grande desfocado em segundo plano, à esquerda, longe da foto */}
+      <motion.div aria-hidden style={front} className="pointer-events-none absolute inset-0">
+        <Cubo size="clamp(5rem,10vw,10rem)" ry={26} rx={10} blur={5} float={0.7} className="left-[7%] top-[32%] max-lg:hidden" />
+      </motion.div>
 
       {/* palco: foto no centro, nome ao lado */}
-      <div className="relative z-[1] mx-auto grid min-h-[680px] max-w-[84rem] grid-cols-1 content-center items-center gap-8 px-6 pb-36 pt-14 sm:px-10 lg:grid-cols-[1fr_auto_1fr] lg:gap-12 lg:pb-32">
+      <div className="relative z-10 mx-auto grid min-h-[36rem] max-w-[100rem] grid-cols-1 content-center items-center gap-8 px-16 py-16 lg:grid-cols-[1fr_auto_1fr] lg:gap-14">
         <div aria-hidden className="hidden lg:block" />
 
-        {/* 3. camada próxima: foto do palestrante */}
-        <motion.div style={near} className="mx-auto w-[min(78vw,24rem)] lg:w-[clamp(18rem,28vw,26rem)]">
+        <motion.div style={near} className="mx-auto w-[min(70vw,22rem)] lg:w-[clamp(18rem,25vw,25rem)]">
           <AnimatePresence mode="wait">
             <motion.div
               key={r.id}
-              initial={{ opacity: 0, y: 80, scale: 0.96 }}
+              initial={{ opacity: 0, y: 60, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 40 }}
-              transition={{ duration: 0.7, ease, delay: 0.1 }}
-              className="shadow-[0_30px_60px_-20px_rgba(0,0,20,0.7)]"
+              exit={{ opacity: 0, y: 30 }}
+              transition={{ duration: 0.7, ease }}
             >
               <Image
                 src={asset(r.src)}
                 alt=""
                 width={r.w}
                 height={r.h}
-                sizes="(min-width: 1024px) 28vw, 78vw"
+                sizes="(min-width: 1024px) 25vw, 70vw"
                 priority
                 draggable={false}
                 className="pointer-events-none block aspect-square w-full select-none object-cover object-top"
@@ -134,46 +178,31 @@ export function PalcoPalestrante({
           </AnimatePresence>
         </motion.div>
 
-        {/* 2. camada média: nome ao lado da foto */}
-        <motion.div style={mid} className="min-w-0" aria-live="polite">
+        <div className="min-w-0" aria-live="polite">
           <AnimatePresence mode="wait">
             <motion.div
               key={r.id}
-              initial={{ opacity: 0, x: 80 }}
+              initial={{ opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -80 }}
-              transition={{ duration: 0.6, ease }}
+              exit={{ opacity: 0, x: -40 }}
+              transition={{ duration: 0.6, ease, delay: 0.1 }}
               className="flex flex-col items-center text-center lg:items-start lg:text-left"
             >
-              <p className="mb-3 text-ss-small text-ss-green">{r.category}</p>
-              <p className="flex flex-col leading-[0.95]">
-                <span className="text-[clamp(1.75rem,3vw,3rem)] font-semibold text-ss-green">{r.first}</span>
-                <span className="text-[clamp(1.75rem,3vw,3rem)] font-semibold text-ss-green">{r.last}</span>
+              <span className="sr-only">{r.category}: </span>
+              <p className="text-[clamp(1.5rem,2.2vw,2.25rem)] font-semibold leading-tight tracking-[0.06em] text-ss-green">
+                {r.first} {r.last}
               </p>
-              <p className="mt-4 text-ss-small text-[var(--ss-fg-muted)]">{r.role}</p>
+              <p className="mt-2 whitespace-pre-line text-[clamp(1rem,1.25vw,1.25rem)] leading-snug tracking-[0.06em] text-ss-white">{r.role}</p>
             </motion.div>
           </AnimatePresence>
-        </motion.div>
-      </div>
-
-      {/* 4. camada frontal: blocos da marca */}
-      <motion.div aria-hidden style={top} className="pointer-events-none absolute right-[8%] top-[6%] z-[2] w-[11%] min-w-20">
-        <Dados3D variant="giro" single />
-      </motion.div>
-      <motion.div aria-hidden style={top} className="pointer-events-none absolute left-[12%] top-[56%] w-[6%] min-w-10">
-        <Image src={asset("/brand/elements/alvo-v2.webp")} alt="" width={271} height={271} className="w-full" />
-      </motion.div>
-
-      {/* controles */}
-      <div className="absolute inset-x-0 bottom-0 z-10 flex justify-center p-6 sm:justify-end sm:p-10">
-        <div className="flex items-center gap-2">
-          <NavArrow dir="prev" onClick={() => go(-1)} label="Palestrante anterior" src={seta} />
-          <span className="w-12 text-center text-ss-small tabular-nums">
-            {i + 1}/{palestrantes.length}
-          </span>
-          <NavArrow dir="next" onClick={() => go(1)} label="Próximo palestrante" src={seta} />
         </div>
       </div>
+
+      <Chevron dir="prev" onClick={() => go(-1)} label="Palestrante anterior" />
+      <Chevron dir="next" onClick={() => go(1)} label="Próximo palestrante" />
+      <p className="sr-only" aria-live="polite">
+        {i + 1} de {palestrantes.length}
+      </p>
     </section>
   );
 }

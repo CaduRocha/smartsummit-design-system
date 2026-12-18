@@ -8,7 +8,6 @@ import { asset, elements, media } from "@/lib/ds/assets";
 import {
   Alvo,
   ConexaoViva,
-  Mosaico,
   PatternVivo,
   Seta,
   BackgroundDrift,
@@ -297,14 +296,10 @@ export function BackgroundEffects() {
             <p className="absolute bottom-0 left-0 bg-ss-navy px-4 py-2 text-ss-caption">Foto em parallax · 2025</p>
           </div>
         </div>
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div className="grid gap-4 lg:grid-cols-2">
           <div className="relative isolate min-h-48 overflow-hidden">
             <ConexaoViva className="absolute inset-0 [aspect-ratio:auto]" />
             <p className="absolute bottom-0 left-0 bg-ss-navy px-4 py-2 text-ss-caption">Conexão · luz nas linhas</p>
-          </div>
-          <div className="relative isolate min-h-48 overflow-hidden">
-            <Mosaico cols={4} rows={3} className="h-full w-full [aspect-ratio:auto]" />
-            <p className="absolute bottom-0 left-0 bg-ss-navy px-4 py-2 text-ss-caption">Mosaico em onda</p>
           </div>
           <div className="relative isolate grid min-h-48 place-items-center overflow-hidden bg-ss-purple">
             <Alvo size={140} />

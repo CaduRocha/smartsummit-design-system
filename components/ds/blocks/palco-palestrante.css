@@ -13,3 +13,24 @@
 @keyframes ssnavNudge{0%,100%{transform:translateX(0)}40%{transform:translateX(5px)}60%{transform:translateX(-1px)}}
 @keyframes ssnavEcho{0%{transform:translateX(0) scale(1);opacity:.55}100%{transform:translateX(26px) scale(.7);opacity:0}}
 @media (prefers-reduced-motion:reduce){.ss-navarrow__main{animation:none}.ss-navarrow__echo{display:none}}
+
+/* Top Speaker · degradê da marca (roxo no alto à esquerda, navy no alto à direita, verde-água embaixo) */
+.ss-palco-bg{background:
+  radial-gradient(55% 75% at 60% 115%,color-mix(in oklab,var(--color-ss-green) 85%,#0089a0) 0%,transparent 72%),
+  radial-gradient(45% 70% at 100% 0%,var(--color-ss-navy) 0%,transparent 75%),
+  linear-gradient(105deg,var(--color-ss-purple) 0%,color-mix(in oklab,var(--color-ss-purple) 60%,#3b5bb5) 35%,color-mix(in oklab,var(--color-ss-navy) 55%,#2b4fa8) 65%,var(--color-ss-navy) 100%)}
+
+/* Cubo da marca: frente navy com a Seta, laterais verdes, base clara. Só flutua (transform). */
+.ss-cubo{position:absolute;width:var(--c);height:var(--c);perspective:900px}
+.ss-cubo-blur{width:100%;height:100%;animation:ss-cubo-float 6.5s cubic-bezier(.45,0,.55,1) infinite alternate;animation-delay:calc(var(--f,0s) * -1)}
+.ss-cubo-box{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.ss-cubo-f{position:absolute;inset:0;backface-visibility:hidden}
+.ss-cubo-front{display:grid;place-items:center;background:var(--color-ss-navy);transform:translateZ(calc(var(--c) / 2))}
+.ss-cubo-back{background:var(--color-ss-navy);transform:rotateY(180deg) translateZ(calc(var(--c) / 2))}
+.ss-cubo-left{background:var(--color-ss-green);transform:rotateY(-90deg) translateZ(calc(var(--c) / 2))}
+.ss-cubo-right{background:color-mix(in oklab,var(--color-ss-green),black 12%);transform:rotateY(90deg) translateZ(calc(var(--c) / 2))}
+.ss-cubo-top{background:color-mix(in oklab,var(--color-ss-green),white 25%);transform:rotateX(90deg) translateZ(calc(var(--c) / 2))}
+.ss-cubo-bottom{background:#f2f4f8;transform:rotateX(-90deg) translateZ(calc(var(--c) / 2))}
+@keyframes ss-cubo-float{from{transform:translate3d(0,-6%,0)}to{transform:translate3d(0,6%,0)}}
+@media (prefers-reduced-motion:reduce){.ss-cubo-blur{animation:none}}
+html[data-ss-motion="reduced"] .ss-cubo-blur{animation:none}

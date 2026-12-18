@@ -4,7 +4,6 @@ import { Container, PalcoScroll3D, SectionHeading, Surface, Tabs } from "@/compo
 import { H1Stage, H2Stage } from "@/app/motion-lab/_lab/heroes";
 import { H5Stage } from "@/app/motion-lab/_lab/hero10";
 import { H6Stage } from "@/app/motion-lab/_lab/h6";
-import { CenaCinematica } from "./CenaCinematica";
 
 /* Heroes aprovados na Seleção final do Motion Lab. Cada aba monta o hero do zero (a animação recomeça). */
 const heroes = [
@@ -12,7 +11,6 @@ const heroes = [
   { id: "h1", label: "Tipografia cinemática", block: "H1Stage", note: "Linhas em máscara e dados 3D com os elementos da marca.", el: <H1Stage />, tone: "ss-surface-dark" },
   { id: "h2", label: "Montagem em blocos", block: "H2Stage", note: "Blocos oficiais que se encaixam na grade do guia.", el: <H2Stage />, tone: "ss-surface-mist" },
   { id: "h6", label: "Linhas do caminho", block: "H6Stage", note: "Linhas do elemento Conexão desenhadas pela rolagem.", el: <H6Stage />, tone: "" },
-  { id: "h7", label: "Cena cinematográfica", block: "CenaCinematica", note: "Super hero: Pattern, Conexão e Alvo estáticos em camadas; só o Selo gira. Título em máscara e CTA.", el: <CenaCinematica />, tone: "ss-surface-dark [&>[data-tag]]:!mt-0 [&>[data-tag]]:!border-0" },
   { id: "h4", label: "Palco 3D no scroll", block: "PalcoScroll3D", note: "Seção fixa: o 3D gira e as mensagens trocam com a rolagem.", el: <PalcoScroll3D headerOffset="4.125rem" />, tone: "ss-surface-dark" },
 ];
 
@@ -24,7 +22,7 @@ export function HeroesSection() {
           id="heroes-h"
           eyebrow="Componentes"
           title="Heroes da **seleção final.**"
-          description="As seis aberturas aprovadas no Motion Lab, prontas para a Home e as páginas internas. Troque a aba para ver cada uma do início."
+          description="As cinco aberturas aprovadas no Motion Lab, prontas para a Home e as páginas internas. Troque a aba para ver cada uma do início."
         />
       </Container>
       <Tabs

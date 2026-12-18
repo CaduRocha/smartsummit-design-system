@@ -6,9 +6,6 @@ import {
   Alvo,
   ConexaoViva,
   Container,
-  Dados3D,
-  Elemento10,
-  Mosaico,
   PatternVivo,
   ScrollReveal,
   ScrollRevealItem,
@@ -79,7 +76,6 @@ export function BrandElements() {
   const [patDir, setPatDir] = useState<"opposite" | "same">("opposite");
   const [patV, setPatV] = useState<"v1" | "v2">("v1");
   const [setaBg, setSetaBg] = useState<"dark" | "light">("dark");
-  const [dados, setDados] = useState<"giro" | "queda">("giro");
 
   return (
     <Surface id="brand-elements" tone="light" style={{ "--ss-live-speed": speed } as CSSProperties}>
@@ -169,42 +165,6 @@ export function BrandElements() {
             <ConexaoViva className="w-full" />
           </Panel>
 
-          <Panel
-            span="lg:col-span-3"
-            title="Mosaico de blocos"
-            note="Círculos, anel e seta do vocabulário oficial virando em onda. Determinístico: igual no servidor e no cliente."
-            code={`<Mosaico cols={6} rows={4} />`}
-            stageClass="p-0"
-          >
-            <Mosaico cols={6} rows={4} className="w-full" />
-          </Panel>
-
-          <Panel
-            span="lg:col-span-3"
-            title="Elemento 10 anos + Selo"
-            note="O 3D oficial sobre o Alvo estático; só o selo de texto gira (caixa normal, tipografia da marca)."
-            code={`<Elemento10 />   <Selo text="…" size={220} />`}
-            tone="purple"
-            stageClass="p-8"
-          >
-            <div className="w-full max-w-[22rem]">
-              <Elemento10 />
-            </div>
-          </Panel>
-
-          <Panel
-            span="lg:col-span-6"
-            title="Dados 3D · 10 anos"
-            note="Os cubos do Hero “Tipografia cinemática”, com as faces oficiais (Pattern, Seta, Alvo e 10 anos). Giro: o grupo balança e cada cubo gira no próprio eixo. Queda: os cubos caem, quicam, se espalham e recomeçam."
-            code={`<Dados3D variant="${dados}" />`}
-            tone="dark"
-            stageClass="min-h-[30rem] p-8 sm:p-12"
-            controls={<Toggle label="Variação" value={dados} onChange={setDados} options={[{ id: "giro", label: "Giro" }, { id: "queda", label: "Queda" }]} />}
-          >
-            <div className="w-full max-w-[30rem]">
-              <Dados3D key={dados} variant={dados} />
-            </div>
-          </Panel>
         </ScrollReveal>
 
         <ul className="grid gap-px bg-[var(--ss-line)] text-ss-small sm:grid-cols-3">

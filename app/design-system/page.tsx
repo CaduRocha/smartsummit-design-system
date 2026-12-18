@@ -6,7 +6,7 @@ import { Setas } from "./_sections/Setas";
 import { Buttons, Cards, Forms, NavigationSection } from "./_sections/Components";
 import { BackgroundEffects, DarkSurfaces, Gradients, LightSurfaces } from "./_sections/Surfaces";
 import { HeroesSection } from "./_sections/Heroes";
-import { ScrollMarqueeSection, SpeakerCardsSection, SpeakerStageSection, TerritoriesSection } from "./_sections/Blocks";
+import { ScrollMarqueeSection, SpeakerCardsSection, SpeakerSharedSection, SpeakerStageSection, TerritoriesSection } from "./_sections/Blocks";
 import { Experience3D, Footer, ResponsivePreview } from "./_sections/Experience";
 import { MotionGallery } from "./_sections/MotionSystem";
 
@@ -24,6 +24,7 @@ export default function DesignSystemPage() {
       <Cards />
       <SpeakerStageSection />
       <SpeakerCardsSection />
+      <SpeakerSharedSection />
       <TerritoriesSection />
       <ScrollMarqueeSection />
       <Forms />

@@ -27,6 +27,7 @@ export { presets, revealUp, revealMask, splitText, staggerGrid, parallaxLayer, a
 export { usePreset, useMagnetic, useSpotlight } from "./motion/hooks";
 export { gsap, ScrollTrigger, SplitText, useGSAP, G, prefersReduced, motionLevel } from "./motion/gsap";
 export { PalcoScroll3D, defaultSteps, type PalcoStep } from "./blocks/PalcoScroll3D";
+export { SpeakerShare, SpeakerShareArt, speakerShareSizes, type SpeakerShareFormato } from "./blocks/SpeakerShare";
 export { PalcoPalestrante, palestrantesExemplo, type Palestrante } from "./blocks/PalcoPalestrante";
 export { FaixaRolagem, defaultWords } from "./blocks/FaixaRolagem";
 export { Territorios, territorios, type Terr } from "./blocks/Territorios";

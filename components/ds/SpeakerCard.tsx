@@ -8,12 +8,13 @@ import { asset, media } from "@/lib/ds/assets";
 import { motionTokens as m } from "@/lib/ds/tokens";
 import { cn } from "@/lib/ds/cn";
 import { Seta } from "./brand";
+import "./blocks/palco-palestrante.css";
 
 /**
  * SpeakerCard: foto quadrada com o fundo original (ancorada no topo) e, logo abaixo, plaquinha navy
  * com o nome em verde e o cargo em branco (quebras de linha do cargo com "\n").
  *
- * SpeakerCarousel: trilho com rolagem por snap e Setas oficiais (trem, 2.5rem) nas laterais,
+ * SpeakerCarousel: `fundo` liga o degradê da marca (o mesmo do Top Speaker, sem elementos). Trilho com rolagem por snap e Seta oficial (uma, 2.5rem) em cada lateral,
  * na altura do meio da foto do palestrante.
  * Grade estática: classe .t6-grid em app/motion-lab/_lab/lab-extras.css (2 / 3 / 4 colunas).
  */
@@ -88,10 +89,13 @@ export function SpeakerCard({ s, i = 0, className }: { s: SpeakerSample; i?: num
 export function SpeakerCarousel({
   speakers,
   label = "Palestrantes",
+  fundo = false,
   className,
 }: {
   speakers: SpeakerSample[];
   label?: string;
+  /** true: degradê da marca do Top Speaker atrás do carrossel (sem elementos) */
+  fundo?: boolean;
   className?: string;
 }) {
   const reduce = useReduce();
@@ -137,12 +141,12 @@ export function SpeakerCarousel({
     "ss-focus absolute z-10 inline-flex -translate-y-1/2 items-center justify-center p-1 transition-opacity duration-300 disabled:cursor-default disabled:opacity-25";
   const top = arrowTop == null ? { top: "40%" } : { top: arrowTop };
 
-  return (
+  const carousel = (
     <section
       ref={root}
       aria-roledescription="carrossel"
       aria-label={label}
-      className={cn("relative sm:px-[7rem]", className)}
+      className={cn("relative px-10 sm:px-14", fundo && "mx-auto max-w-[70rem]", !fundo && className)}
     >
       <div
         ref={track}
@@ -162,11 +166,12 @@ export function SpeakerCarousel({
         ))}
       </div>
       <button type="button" className={cn(arrow, "left-0")} style={top} onClick={() => go(-1)} disabled={edge.start} aria-label="Palestrantes anteriores">
-        <Seta variant="trem" size="2.5rem" className="rotate-180" />
+        <Seta variant="trem" count={1} size="2.5rem" className="rotate-180" />
       </button>
       <button type="button" className={cn(arrow, "right-0")} style={top} onClick={() => go(1)} disabled={edge.end} aria-label="Próximos palestrantes">
-        <Seta variant="trem" size="2.5rem" />
+        <Seta variant="trem" count={1} size="2.5rem" />
       </button>
     </section>
   );
+  return fundo ? <div className={cn("ss-palco-bg ss-surface-dark px-ss-gutter py-10 sm:py-14", className)}>{carousel}</div> : carousel;
 }
